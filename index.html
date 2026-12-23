@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HealthQueue – Smart Healthcare, Zero Waiting Hassle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">
+            <span class="live-dot"></span>
+            Live Digital Camp Queue Active
+          </span>
+          <h1>
+            <span class="highlight">Smart Healthcare,</span><br />
+            Zero Waiting Hassle
+          </h1>
+          <p>
+            Welcome to <strong>HealthQueue</strong> — the digital queue management system for community health camps. Register online in seconds, get your automatic 10-minute digital token, and track live queue progress from anywhere.
+          </p>
+          <div class="hero-actions">
+            <a href="register.html" class="btn btn-primary btn-lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="8.5" cy="7" r="4"/>
+                <line x1="20" y1="8" x2="20" y2="14"/>
+                <line x1="23" y1="11" x2="17" y2="11"/>
+              </svg>
+              Register Now
+            </a>
+            <a href="queue.html" class="btn btn-outline btn-lg">
+              Check Live Queue
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong id="home-total-patients">0</strong>
+              <span>Registered Today</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="home-waiting-count">0</strong>
+              <span>Currently Waiting</span>
+            </div>
+            <div class="hero-stat">
+              <strong>10 Min</strong>
+              <span>Auto-Call Interval</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="flex-between mb-2">
+            <span class="badge badge-progress"><span class="live-dot"></span> Live Camp Status</span>
+            <span style="font-size: 0.82rem; color: var(--text-light); font-weight: 600;">Auto-Call: 10 Min Cycle</span>
+          </div>
+
+          <div style="background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%); color: #fff; border-radius: 14px; padding: 1.4rem; margin-bottom: 1rem;">
+            <div style="font-size: 0.8rem; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.06em;">Now Serving Token</div>
+            <div style="font-size: 2.3rem; font-weight: 900; margin: 0.2rem 0;" id="home-serving-token">—</div>
+            <div style="font-size: 0.92rem; opacity: 0.92;" id="home-serving-dept">Waiting for next patient</div>
+          </div>
+
+          <div class="grid-2" style="gap: 0.85rem;">
+            <div style="background: var(--primary-50); border: 1px solid var(--primary-light); border-radius: 10px; padding: 0.9rem;">
+              <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">Next Auto-Call In</div>
+              <div style="font-size: 1.35rem; font-weight: 800; color: var(--primary-dark);" id="home-countdown">10:00</div>
+            </div>
+            <div style="background: var(--accent-50); border: 1px solid var(--accent-light); border-radius: 10px; padding: 0.9rem;">
+              <div style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">Completed Visits</div>
+              <div style="font-size: 1.35rem; font-weight: 800; color: var(--accent-dark);" id="home-completed-count">0</div>
+            </div>
+          </div>
+
+          <div class="mt-2" style="text-align: center;">
+            <a href="queue.html" style="font-size: 0.88rem; font-weight: 700; color: var(--primary);">
+              Open Full Live Queue Board &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Our Health Camp Section -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">About Our Health Camp</span>
+          <h2>Organized, Stress-Free Community Care</h2>
+          <p>
+            Our annual community health camp brings qualified doctors and diagnostic screening together with smart 10-minute digital token scheduling—so elderly patients, families, and workers never stand in crowded lines.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card card-hover">
+            <div class="icon-box icon-blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+            </div>
+            <h3>1. Online Registration</h3>
+            <p>Fill out a quick 1-minute form with your basic details and select the medical department you need.</p>
+          </div>
+
+          <div class="card card-hover">
+            <div class="icon-box icon-green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <h3>2. 10-Min Smart Token</h3>
+            <p>Receive a unique digital token with a scheduled 10-minute consultation slot and live waiting estimate.</p>
+          </div>
+
+          <div class="card card-hover">
+            <div class="icon-box icon-blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+              </svg>
+            </div>
+            <h3>3. Live Queue Updates</h3>
+            <p>Queue status updates automatically every 10 minutes or whenever the camp admin calls the next patient.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Medical Services Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Camp Departments</span>
+          <h2>Specialized Medical Services Available</h2>
+          <p>Select any of our four dedicated health camp departments during online registration.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card card-hover">
+            <div class="icon-box icon-blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+                <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+                <circle cx="20" cy="10" r="2"/>
+              </svg>
+            </div>
+            <h3>General Checkup</h3>
+            <p>Fever, blood pressure, diabetes screening, general physician consultations, and preventive advice.</p>
+          </div>
+
+          <div class="card card-hover">
+            <div class="icon-box icon-green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 3c-2.5 0-4 2-4 5 0 3 1.5 5 2.5 8 .6 1.8 1.2 4 2.5 4s1.5-2 2.5-4c.4-1 .9-1.5 1.5-1.5s1.1.5 1.5 1.5c1 2 1.2 4 2.5 4s1.9-2.2 2.5-4c1-3 2.5-5 2.5-8 0-3-1.5-5-4-5-1.6 0-2.8.8-4 .8S8.6 3 7 3z"/>
+              </svg>
+            </div>
+            <h3>Dental</h3>
+            <p>Oral hygiene checkups, cavity screening, toothache relief, and dental care counseling.</p>
+          </div>
+
+          <div class="card card-hover">
+            <div class="icon-box icon-blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <h3>Eye</h3>
+            <p>Vision testing, cataract screening, refractive power checks, and eye health guidance.</p>
+          </div>
+
+          <div class="card card-hover">
+            <div class="icon-box icon-green">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </div>
+            <h3>Cardiology</h3>
+            <p>Heart health checkups, ECG screening, hypertension management, and specialist referrals.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Strip -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="card" style="background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%); border-color: #bae6fd; padding: 2.25rem;">
+          <div class="flex-between">
+            <div>
+              <h2 style="font-size: 1.55rem; margin-bottom: 0.4rem;">Need Assistance at the Health Camp?</h2>
+              <p style="color: var(--text-muted); max-width: 600px;">
+                Call our helpdesk at <strong>+91 98765 43210</strong>, email <strong>care@healthqueue.org</strong>, or visit Community Health Ground, Sector 12.
+              </p>
+            </div>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+              <a href="register.html" class="btn btn-primary">Register Online</a>
+              <a href="contact.html" class="btn btn-outline">Contact Helpdesk</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/queue-engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    HealthQueueUI.renderNavbar('home');
+    HealthQueueUI.renderFooter();
+
+    function updateHomePreview() {
+      const summary = HealthQueue.getQueueSummary();
+      document.getElementById('home-total-patients').textContent = summary.total;
+      document.getElementById('home-waiting-count').textContent = summary.waitingCount;
+      document.getElementById('home-completed-count').textContent = summary.completedCount;
+
+      const servingTokenEl = document.getElementById('home-serving-token');
+      const servingDeptEl = document.getElementById('home-serving-dept');
+      if (summary.currentServing) {
+        servingTokenEl.textContent = summary.currentServing.token;
+        servingDeptEl.textContent = `${summary.currentServing.department} • ${HealthQueue.maskName(summary.currentServing.fullName)}`;
+      } else {
+        servingTokenEl.textContent = 'Ready';
+        servingDeptEl.textContent = summary.waitingCount > 0 ? 'Next patient will be called shortly' : 'No active patients in queue';
+      }
+
+      document.getElementById('home-countdown').textContent = summary.autoCallEnabled && summary.nextAutoCallAt
+        ? HealthQueue.formatCountdown(summary.nextAutoCallAt)
+        : 'Paused';
+    }
+
+    updateHomePreview();
+    HealthQueue.subscribe(updateHomePreview);
+    setInterval(updateHomePreview, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us – HealthQueue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>About HealthQueue</h1>
+        <p>Transforming community health camps with transparent digital tokens, 10-minute automated scheduling, and zero physical crowding.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2" style="align-items: center; gap: 2.25rem;">
+          <div>
+            <span class="badge badge-dept mb-1">Our Purpose</span>
+            <h2 style="font-size: 1.8rem; margin-bottom: 0.85rem;">Why Digital Queue Management Matters for Health Camps</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">
+              Community health camps serve hundreds of patients in a single day. Traditional paper slips and manual shouting of names lead to long standing queues, confusion, crowding near doctor desks, and unnecessary stress for senior citizens and children.
+            </p>
+            <p style="color: var(--text-muted);">
+              <strong>HealthQueue</strong> replaces paper queues with an intuitive digital token system. Every patient receives an automatic unique token, a predictable 10-minute consultation slot, and live queue visibility right from their phone.
+            </p>
+          </div>
+
+          <div class="card" style="background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%); border-color: #bae6fd;">
+            <h3 style="margin-bottom: 1rem;">Key Benefits</h3>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.85rem;">
+              <li style="display: flex; gap: 0.65rem; align-items: flex-start;">
+                <span class="badge badge-completed">1</span>
+                <span><strong>Zero Standing Hassle:</strong> Patients wait comfortably and arrive when their token is near.</span>
+              </li>
+              <li style="display: flex; gap: 0.65rem; align-items: flex-start;">
+                <span class="badge badge-completed">2</span>
+                <span><strong>Automatic 10-Minute Progression:</strong> The system allocates 10 minutes per patient and automatically calls the next token in queue.</span>
+              </li>
+              <li style="display: flex; gap: 0.65rem; align-items: flex-start;">
+                <span class="badge badge-completed">3</span>
+                <span><strong>Privacy Protection:</strong> Public queue boards mask personal phone numbers and full names.</span>
+              </li>
+              <li style="display: flex; gap: 0.65rem; align-items: flex-start;">
+                <span class="badge badge-completed">4</span>
+                <span><strong>Admin Control:</strong> Camp coordinators can call the next patient anytime, update statuses, and prevent duplicate bookings.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">How It Works</span>
+          <h2>End-to-End Camp Queue Workflow</h2>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <div class="icon-box icon-blue"><strong>01</strong></div>
+            <h3>Register Online</h3>
+            <p>Patients submit their details and choose General Checkup, Dental, Eye, or Cardiology.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box icon-green"><strong>02</strong></div>
+            <h3>Get Digital Token</h3>
+            <p>A unique token (e.g., HQ-107) is generated with a 10-minute slot and wait estimate.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box icon-blue"><strong>03</strong></div>
+            <h3>Track Live Status</h3>
+            <p>Patients monitor the currently serving token and live 10-minute countdown online.</p>
+          </div>
+          <div class="card">
+            <div class="icon-box icon-green"><strong>04</strong></div>
+            <h3>Auto-Call &amp; Complete</h3>
+            <p>Every 10 minutes (or on admin click), the next patient is called and completed visits leave the queue.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/queue-engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    HealthQueueUI.renderNavbar('about');
+    HealthQueueUI.renderFooter();
+  </script>
+</body>
+</html>

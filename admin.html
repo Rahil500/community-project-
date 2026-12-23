@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – HealthQueue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Login View -->
+    <section id="admin-login-section" class="section">
+      <div class="container" style="max-width: 460px;">
+        <div class="card" style="padding: 2.25rem; box-shadow: var(--shadow-lg);">
+          <div style="text-align: center; margin-bottom: 1.5rem;">
+            <div class="icon-box icon-blue" style="margin: 0 auto 0.85rem;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <h1 style="font-size: 1.55rem;">Admin Portal Login</h1>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              Sign in to manage camp queues, call patients, and view full patient records.
+            </p>
+          </div>
+
+          <div id="login-error" class="alert alert-danger hidden">
+            Invalid username or password. Please try again.
+          </div>
+
+          <form id="admin-login-form">
+            <div class="form-group mb-2">
+              <label for="admin-user">Username</label>
+              <input type="text" id="admin-user" class="form-control" placeholder="admin" required />
+            </div>
+
+            <div class="form-group mb-2">
+              <label for="admin-pass">Password</label>
+              <input type="password" id="admin-pass" class="form-control" placeholder="Enter admin password" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+              Sign In to Dashboard
+            </button>
+          </form>
+
+          <div class="alert alert-info mt-3" style="margin-bottom: 0; font-size: 0.84rem;">
+            <div>
+              <strong>Demo Credentials:</strong><br />
+              Username: <code>admin</code> &nbsp;|&nbsp; Password: <code>HealthCamp@2026</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authenticated Dashboard View -->
+    <section id="admin-dashboard-section" class="hidden">
+      <div class="page-header">
+        <div class="container flex-between">
+          <div>
+            <h1>Admin Queue Dashboard</h1>
+            <p>Manage registered patients, call the next token, and monitor the 10-minute automatic queue rotation.</p>
+          </div>
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button type="button" id="reset-demo-btn" class="btn btn-ghost btn-sm">Reset Demo Data</button>
+            <button type="button" id="admin-logout-btn" class="btn btn-outline btn-sm">Logout</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" style="padding-top: 2rem;">
+        <div class="container">
+          <!-- Stat Cards -->
+          <div class="grid-4 mb-3">
+            <div class="stat-card">
+              <div class="stat-label">Total Registered Patients</div>
+              <div class="stat-value" id="adm-total">0</div>
+              <div class="stat-sub">All departments combined</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Waiting in Queue</div>
+              <div class="stat-value" id="adm-waiting" style="color: var(--warning);">0</div>
+              <div class="stat-sub">Active waiting tokens</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Currently Serving</div>
+              <div class="stat-value" id="adm-serving" style="color: var(--primary-dark);">—</div>
+              <div class="stat-sub" id="adm-serving-dept">No active patient</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Completed Visits</div>
+              <div class="stat-value" id="adm-completed" style="color: var(--accent-dark);">0</div>
+              <div class="stat-sub">Removed from waiting queue</div>
+            </div>
+          </div>
+
+          <!-- Queue Control Bar -->
+          <div class="card mb-3" style="background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 70%, #ecfdf5 100%); border-color: #bae6fd;">
+            <div class="flex-between">
+              <div>
+                <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+                  <h2 style="font-size: 1.25rem;">Queue Control &amp; 10-Min Auto-Call</h2>
+                  <span class="badge badge-progress"><span class="live-dot"></span> Next Auto-Call: <strong id="adm-countdown" style="margin-left: 4px;">10:00</strong></span>
+                </div>
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.25rem;">
+                  Every 10 minutes, the current patient is marked Completed and the next waiting patient is called automatically.
+                </p>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap;">
+                <label style="display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 600; font-size: 0.9rem; cursor: pointer;">
+                  <input type="checkbox" id="adm-autocall-toggle" checked style="width: 17px; height: 17px; accent-color: var(--primary);" />
+                  Auto-Call (10 min)
+                </label>
+
+                <button type="button" id="call-next-btn" class="btn btn-primary">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                  Call Next Patient
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filters & Search -->
+          <div class="card mb-3">
+            <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; align-items: center;">
+              <input
+                type="text"
+                id="adm-search"
+                class="form-control"
+                style="flex: 1; min-width: 200px;"
+                placeholder="Search by Token (HQ-103), Name, or Mobile..."
+              />
+
+              <select id="adm-dept-filter" class="form-control" style="width: auto; min-width: 180px;">
+                <option value="All">All Departments</option>
+                <option value="General Checkup">General Checkup</option>
+                <option value="Dental">Dental</option>
+                <option value="Eye">Eye</option>
+                <option value="Cardiology">Cardiology</option>
+              </select>
+
+              <select id="adm-status-filter" class="form-control" style="width: auto; min-width: 160px;">
+                <option value="All">All Statuses</option>
+                <option value="Waiting">Waiting</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Patients Table -->
+          <div class="card">
+            <div class="flex-between mb-2">
+              <h2 style="font-size: 1.25rem;">Registered Patients</h2>
+              <span style="font-size: 0.86rem; color: var(--text-light);" id="adm-table-count">0 records</span>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Token</th>
+                    <th>Patient Name</th>
+                    <th>Age / Gender</th>
+                    <th>Mobile</th>
+                    <th>Department</th>
+                    <th>10-Min Slot</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adm-patients-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Patient Details Modal -->
+  <div id="patient-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title" style="font-size: 1.25rem;">Patient Details</h3>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close">&times;</button>
+      </div>
+      <div id="modal-body" style="display: grid; gap: 0.75rem; font-size: 0.94rem;"></div>
+      <div style="margin-top: 1.35rem; text-align: right;">
+        <button type="button" class="btn btn-primary btn-sm" id="modal-done-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/queue-engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    HealthQueueUI.renderNavbar('admin');
+    HealthQueueUI.renderFooter();
+
+    const loginSection = document.getElementById('admin-login-section');
+    const dashSection = document.getElementById('admin-dashboard-section');
+    const loginForm = document.getElementById('admin-login-form');
+    const loginError = document.getElementById('login-error');
+
+    function syncAuthView() {
+      if (HealthQueue.isAdminLoggedIn()) {
+        loginSection.classList.add('hidden');
+        dashSection.classList.remove('hidden');
+        renderDashboard();
+      } else {
+        dashSection.classList.add('hidden');
+        loginSection.classList.remove('hidden');
+      }
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginError.classList.add('hidden');
+      const user = document.getElementById('admin-user').value;
+      const pass = document.getElementById('admin-pass').value;
+      const ok = await HealthQueue.verifyAdminLogin(user, pass);
+      if (ok) {
+        HealthQueueUI.showToast('Welcome to HealthQueue Admin Dashboard');
+        syncAuthView();
+      } else {
+        loginError.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('admin-logout-btn').addEventListener('click', () => {
+      HealthQueue.logoutAdmin();
+      loginForm.reset();
+      syncAuthView();
+      HealthQueueUI.showToast('Logged out successfully.');
+    });
+
+    document.getElementById('reset-demo-btn').addEventListener('click', () => {
+      HealthQueue.resetDemoData();
+      renderDashboard();
+      HealthQueueUI.showToast('Demo patient queue has been reset.');
+    });
+
+    document.getElementById('adm-autocall-toggle').addEventListener('change', (e) => {
+      HealthQueue.toggleAutoCall(e.target.checked);
+      HealthQueueUI.showToast(e.target.checked ? '10-minute auto-call enabled.' : '10-minute auto-call paused.');
+      renderDashboard();
+    });
+
+    document.getElementById('call-next-btn').addEventListener('click', () => {
+      const dept = document.getElementById('adm-dept-filter').value;
+      const res = HealthQueue.callNextPatient(dept);
+      if (res.ok) {
+        HealthQueueUI.showToast(`Now calling ${res.called.token} (${res.called.fullName})`);
+      } else {
+        HealthQueueUI.showToast(res.message, 'error');
+      }
+      renderDashboard();
+    });
+
+    ['adm-search', 'adm-dept-filter', 'adm-status-filter'].forEach((id) => {
+      document.getElementById(id).addEventListener('input', renderDashboard);
+      document.getElementById(id).addEventListener('change', renderDashboard);
+    });
+
+    function openDetailsModal(patientId) {
+      const state = HealthQueue.getState();
+      const p = state.patients.find((item) => item.id === patientId);
+      if (!p) return;
+
+      document.getElementById('modal-title').textContent = `Patient ${p.token} – ${p.fullName}`;
+      document.getElementById('modal-body').innerHTML = `
+        <div class="token-meta-grid" style="margin: 0;">
+          <div class="token-meta-item"><small>Token Number</small><strong>${p.token}</strong></div>
+          <div class="token-meta-item"><small>Status</small><strong>${p.status}</strong></div>
+          <div class="token-meta-item"><small>Age / Gender</small><strong>${p.age} yrs / ${p.gender}</strong></div>
+          <div class="token-meta-item"><small>Mobile Number</small><strong>${p.mobile}</strong></div>
+          <div class="token-meta-item"><small>Department</small><strong>${p.department}</strong></div>
+          <div class="token-meta-item"><small>10-Min Slot</small><strong>${HealthQueue.formatTime(p.slotTime)}</strong></div>
+        </div>
+        <div>
+          <strong style="font-size: 0.85rem; color: var(--text-light); text-transform: uppercase;">Address</strong>
+          <p>${p.address}</p>
+        </div>
+        <div>
+          <strong style="font-size: 0.85rem; color: var(--text-light); text-transform: uppercase;">Health Problem</strong>
+          <p>${p.problem}</p>
+        </div>
+        <div style="font-size: 0.82rem; color: var(--text-light);">
+          Registered at: ${HealthQueue.formatTime(p.registeredAt)}
+        </div>
+      `;
+      document.getElementById('patient-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('patient-modal').classList.remove('open');
+    }
+
+    document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+    document.getElementById('modal-done-btn').addEventListener('click', closeModal);
+    document.getElementById('patient-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'patient-modal') closeModal();
+    });
+
+    function renderDashboard() {
+      if (!HealthQueue.isAdminLoggedIn()) return;
+
+      const state = HealthQueue.getState();
+      const summary = HealthQueue.getQueueSummary();
+
+      document.getElementById('adm-total').textContent = summary.total;
+      document.getElementById('adm-waiting').textContent = summary.waitingCount;
+      document.getElementById('adm-completed').textContent = summary.completedCount;
+
+      if (summary.currentServing) {
+        document.getElementById('adm-serving').textContent = summary.currentServing.token;
+        document.getElementById('adm-serving-dept').textContent =
+          `${summary.currentServing.department} • ${summary.currentServing.fullName}`;
+      } else {
+        document.getElementById('adm-serving').textContent = 'None';
+        document.getElementById('adm-serving-dept').textContent = 'Click Call Next Patient';
+      }
+
+      document.getElementById('adm-autocall-toggle').checked = summary.autoCallEnabled;
+      document.getElementById('adm-countdown').textContent =
+        summary.autoCallEnabled && summary.nextAutoCallAt
+          ? HealthQueue.formatCountdown(summary.nextAutoCallAt)
+          : 'Paused';
+
+      const search = document.getElementById('adm-search').value.trim().toLowerCase();
+      const deptFilter = document.getElementById('adm-dept-filter').value;
+      const statusFilter = document.getElementById('adm-status-filter').value;
+
+      const filtered = state.patients
+        .filter((p) => {
+          const matchesDept = deptFilter === 'All' || p.department === deptFilter;
+          const matchesStatus = statusFilter === 'All' || p.status === statusFilter;
+          const matchesSearch =
+            !search ||
+            p.token.toLowerCase().includes(search) ||
+            p.fullName.toLowerCase().includes(search) ||
+            p.mobile.includes(search);
+          return matchesDept && matchesStatus && matchesSearch;
+        })
+        .sort((a, b) => a.seq - b.seq);
+
+      document.getElementById('adm-table-count').textContent = `${filtered.length} record(s)`;
+
+      const tbody = document.getElementById('adm-patients-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" style="text-align: center; color: var(--text-light); padding: 2rem;">
+              No patients match the selected filters.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map(
+          (p) => `
+          <tr>
+            <td><strong>${p.token}</strong></td>
+            <td><strong>${p.fullName}</strong></td>
+            <td>${p.age} / ${p.gender}</td>
+            <td>${p.mobile}</td>
+            <td><span class="badge badge-dept">${p.department}</span></td>
+            <td>${HealthQueue.formatTime(p.slotTime)}</td>
+            <td>
+              <select
+                class="form-control status-select"
+                data-id="${p.id}"
+                style="padding: 0.35rem 0.55rem; font-size: 0.84rem; min-width: 125px;"
+              >
+                <option value="Waiting" ${p.status === 'Waiting' ? 'selected' : ''}>Waiting</option>
+                <option value="In Progress" ${p.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                <option value="Completed" ${p.status === 'Completed' ? 'selected' : ''}>Completed</option>
+              </select>
+            </td>
+            <td style="white-space: nowrap;">
+              <button type="button" class="btn btn-outline btn-sm view-btn" data-id="${p.id}">Details</button>
+              <button type="button" class="btn btn-ghost btn-sm del-btn" data-id="${p.id}" title="Remove">&times;</button>
+            </td>
+          </tr>
+        `
+        )
+        .join('');
+
+      tbody.querySelectorAll('.status-select').forEach((sel) => {
+        sel.addEventListener('change', (e) => {
+          HealthQueue.updatePatientStatus(e.target.dataset.id, e.target.value);
+          HealthQueueUI.showToast(`Patient status updated to ${e.target.value}.`);
+          renderDashboard();
+        });
+      });
+
+      tbody.querySelectorAll('.view-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openDetailsModal(btn.dataset.id));
+      });
+
+      tbody.querySelectorAll('.del-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          HealthQueue.deletePatient(btn.dataset.id);
+          HealthQueueUI.showToast('Patient record removed.');
+          renderDashboard();
+        });
+      });
+    }
+
+    syncAuthView();
+    HealthQueue.subscribe(renderDashboard);
+    setInterval(() => {
+      if (HealthQueue.isAdminLoggedIn()) {
+        const summary = HealthQueue.getQueueSummary();
+        document.getElementById('adm-countdown').textContent =
+          summary.autoCallEnabled && summary.nextAutoCallAt
+            ? HealthQueue.formatCountdown(summary.nextAutoCallAt)
+            : 'Paused';
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
